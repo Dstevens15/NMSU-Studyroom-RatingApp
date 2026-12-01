@@ -6,6 +6,7 @@ import {
   ActivityIndicator,
   Alert,
   Image,
+  Linking,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -600,6 +601,22 @@ const averageComfort =
   const studyCoordinates =
     STUDY_COORDINATES[String(locationId || '').toLowerCase()];
 
+  async function openDirections() {
+    if (!studyCoordinates) return;
+
+    const { latitude, longitude } = studyCoordinates;
+    const url = `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}&travelmode=walking`;
+
+    try {
+      await Linking.openURL(url);
+    } catch {
+      Alert.alert(
+        'Unable to Open Maps',
+        'Please try opening Google Maps manually.'
+      );
+    }
+  }
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.header}>
@@ -648,6 +665,44 @@ const averageComfort =
             </Pressable>
           </View>
 
+
+
+
+          {reviews.length > 0 && averageRating !== null && (
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'flex-start',
+                marginTop: 2,
+                marginBottom: 10,
+                paddingLeft: 2,
+              }}
+            >
+              <Text
+                style={{
+                  fontSize: 20,
+                  fontWeight: 'bold',
+                  color: '#D69A25',
+                }}
+              >
+                ★ {averageRating.toFixed(1)}/5
+              </Text>
+              <Text
+                style={{
+                  fontSize: 13,
+                  color: '#777777',
+                  marginLeft: 7,
+                }}
+              >
+                
+              </Text>
+            </View>
+          )}
+
+
+
+
           {reviews.length > 0 && (
             <ReviewRadarChart
               overall={averageRating ?? 0}
@@ -656,10 +711,6 @@ const averageComfort =
             />
           )}
 
-          <Text style={styles.reviewCount}>
-            {reviews.length} student{' '}
-            {reviews.length === 1 ? 'review' : 'reviews'}
-          </Text>
 
           {room.printing && (
             <View style={styles.printingTag}>
@@ -669,7 +720,9 @@ const averageComfort =
             </View>
           )}
 
-          <Text style={styles.sectionTitle}>About this location</Text>
+          <Text style={[styles.sectionTitle, { marginTop: -50 }]}>
+  About this location
+</Text>
           <Text style={styles.description}>{room.description}</Text>
 
           <Text style={styles.sectionTitle}>
@@ -688,6 +741,15 @@ const averageComfort =
                 label={room.name}
                 markerType="study"
               />
+
+              <Pressable
+                style={styles.directionsButton}
+                onPress={openDirections}
+              >
+                <Text style={styles.directionsButtonText}>
+                  Get Walking Directions
+                </Text>
+              </Pressable>
             </>
           )}
 
@@ -960,6 +1022,19 @@ const styles = StyleSheet.create({
     color: '#8B1E2D',
     fontSize: 14,
     fontWeight: '600',
+  },
+  directionsButton: {
+    backgroundColor: '#8B1E2D',
+    borderRadius: 9,
+    paddingVertical: 13,
+    paddingHorizontal: 16,
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  directionsButtonText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '700',
   },
   communityAmenities: {
     flexDirection: 'row',

@@ -103,9 +103,7 @@ export default function ReviewRadarChart({
 
       </Svg>
 
-      <Text style={styles.subtitle}>
-        Ratings are measured from 1 to 5
-      </Text>
+      
     </View>
   );
 }

@@ -72,19 +72,6 @@ export default function FoodDetailsScreen() {
             markerType="food"
           />
 
-          <Text style={styles.sectionTitle}>Operating Hours</Text>
-
-          <View style={styles.hoursBox}>
-            <Text style={styles.hoursIcon}>🕒</Text>
-            <View style={styles.hoursInfo}>
-              <Text style={styles.hoursTitle}>Hours not yet verified</Text>
-              <Text style={styles.hoursDescription}>
-                Hours may vary by semester, weekday, and university holidays.
-                Check with the location for its current schedule.
-              </Text>
-            </View>
-          </View>
-
           <Text style={styles.sectionTitle}>Campus Location</Text>
           <Text style={styles.description}>
             Located inside {place.building} at New Mexico State University.
@@ -180,31 +167,6 @@ const styles = StyleSheet.create({
     color: '#302C29',
     marginTop: 22,
     marginBottom: 8,
-  },
-  hoursBox: {
-    flexDirection: 'row',
-    backgroundColor: '#F8F6F2',
-    borderRadius: 10,
-    padding: 13,
-    gap: 11,
-    alignItems: 'flex-start',
-  },
-  hoursIcon: {
-    fontSize: 20,
-  },
-  hoursInfo: {
-    flex: 1,
-  },
-  hoursTitle: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: '#38322F',
-  },
-  hoursDescription: {
-    fontSize: 12,
-    lineHeight: 19,
-    color: '#77716D',
-    marginTop: 4,
   },
   description: {
     color: '#666666',
