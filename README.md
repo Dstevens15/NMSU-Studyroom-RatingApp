@@ -48,7 +48,7 @@ To run the application locally:
 ```bash
 git clone git@github.com:Dstevens15/NMSU-Studyroom-RatingApp.git
 cd NMSU-Studyroom-RatingApp
-npm ci
+npx ci
 npx expo start
 ```
 
